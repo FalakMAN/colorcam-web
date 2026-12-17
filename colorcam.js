@@ -198,6 +198,10 @@ async function startCamera(deviceId) {
   const settings = track.getSettings();
   canvas.width = settings.width || video.videoWidth || 640;
   canvas.height = settings.height || video.videoHeight || 480;
+  // Match the camera box to the real camera aspect ratio.
+  const stage = document.querySelector(".stage");
+  stage.style.setProperty("--cam-ratio", `${canvas.width} / ${canvas.height}`);
+  stage.style.setProperty("--cam-ratio-num", String(canvas.width / canvas.height));
   hideOverlay();
   await listCameras();
   if (!running) {
@@ -265,9 +269,14 @@ for (const btn of modeButtons) {
   btn.addEventListener("click", () => setMode(btn.dataset.mode));
 }
 
+function updateStrengthUI() {
+  strengthOut.textContent = `${Math.round(strength * 100)}%`;
+  strengthEl.style.setProperty("--fill", `${strength * 100}%`);
+}
+
 strengthEl.addEventListener("input", () => {
   strength = parseFloat(strengthEl.value);
-  strengthOut.textContent = `${Math.round(strength * 100)}%`;
+  updateStrengthUI();
 });
 
 cameraSelect.addEventListener("change", async () => {
@@ -305,6 +314,6 @@ window.addEventListener("pagehide", () => {
 });
 
 // Init
-strengthOut.textContent = `${Math.round(strength * 100)}%`;
+updateStrengthUI();
 updateSliderDim();
 initCamera();

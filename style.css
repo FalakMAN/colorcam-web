@@ -16,16 +16,17 @@ html, body {
   min-height: 100%;
   background: radial-gradient(1200px 700px at 50% -10%, #1a2433 0%, var(--bg) 60%);
   color: var(--text);
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-family: "Futura", sans-serif;
 }
 
 .app {
-  max-width: 860px;
+  width: 100%;
+  max-width: 1400px;
   margin: 0 auto;
-  padding: 24px 16px 40px;
+  padding: 18px clamp(8px, 2vw, 20px) 32px;
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: clamp(10px, 2vw, 16px);
 }
 
 .topbar {
@@ -62,10 +63,12 @@ html, body {
   position: relative;
   background: #000;
   border: 1px solid var(--border);
-  border-radius: 16px;
+  border-radius: 15px;
   overflow: hidden;
-  aspect-ratio: 4 / 3;
-  width: 100%;
+  /* JS sets these two variables to the real camera aspect ratio. */
+  aspect-ratio: var(--cam-ratio, 4 / 3);
+  width: min(100%, calc(68vh * var(--cam-ratio-num, 1.3333)));
+  margin-inline: auto;
 }
 
 #view {
@@ -102,7 +105,7 @@ html, body {
 .controls {
   background: var(--panel);
   border: 1px solid var(--border);
-  border-radius: 16px;
+  border-radius: 10px;
   padding: 14px;
   display: flex;
   flex-direction: column;
@@ -136,6 +139,38 @@ html, body {
   background: var(--accent);
   border-color: var(--accent);
   color: var(--accent-ink);
+}
+
+/* Each color blindness type gets its own active color. */
+.btn.mode[data-mode="prot_sim"].active {
+  background: #ff8f8f;
+  border-color: #ff8f8f;
+  color: #3b0a0a;
+}
+.btn.mode[data-mode="prot_fix"].active {
+  background: #e5383b;
+  border-color: #e5383b;
+  color: #ffffff;
+}
+.btn.mode[data-mode="deut_sim"].active {
+  background: #8be28b;
+  border-color: #8be28b;
+  color: #06320f;
+}
+.btn.mode[data-mode="deut_fix"].active {
+  background: #2fa84f;
+  border-color: #2fa84f;
+  color: #ffffff;
+}
+.btn.mode[data-mode="trit_sim"].active {
+  background: #ffe066;
+  border-color: #ffe066;
+  color: #3a2c00;
+}
+.btn.mode[data-mode="trit_fix"].active {
+  background: #f2a900;
+  border-color: #f2a900;
+  color: #2b1d00;
 }
 
 .btn.primary {
@@ -177,9 +212,40 @@ html, body {
 }
 
 input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
   flex: 1;
-  accent-color: var(--accent);
+  height: 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  /* Rainbow shows up to --fill (set by JS), dark gray after it. */
+  background:
+    linear-gradient(90deg, transparent var(--fill, 100%), #2a323d var(--fill, 100%)),
+    linear-gradient(90deg, #ff3b30, #ff9500, #ffcc00, #34c759, #00c7be, #007aff, #af52de);
+  outline: none;
+  cursor: pointer;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 22px;
   height: 22px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 2px solid #111111;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
+  cursor: pointer;
+}
+
+input[type="range"]::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 2px solid #111111;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
+  cursor: pointer;
 }
 
 output {
